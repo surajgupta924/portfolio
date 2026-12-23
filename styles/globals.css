@@ -3,21 +3,21 @@
 @tailwind utilities;
 
 :root {
-  --portfolio-accent: #5b5ce6;
-  --portfolio-highlight: #7c3aed;
-  --portfolio-surface: #ffffff;
-  --portfolio-text: #111827;
-  --portfolio-surface-950: #ffffff;
-  --portfolio-surface-900: #f9fafb;
-  --portfolio-surface-800: #e5e7eb;
-  --portfolio-surface-700: #d1d5db;
-  --portfolio-surface-600: #9ca3af;
-  --portfolio-text-50: #030712;
-  --portfolio-text-100: #030712;
-  --portfolio-text-200: #0f172a;
-  --portfolio-text-300: #111827;
-  --portfolio-text-400: #1f2937;
-  --portfolio-text-500: #1f2937;
+  --portfolio-accent: #4f46e5;
+  --portfolio-highlight: #2563eb;
+  --portfolio-surface: #f8fafc;
+  --portfolio-text: #0f172a;
+  --portfolio-surface-950: #f8fafc;
+  --portfolio-surface-900: #ffffff;
+  --portfolio-surface-800: #e2e8f0;
+  --portfolio-surface-700: #cbd5e1;
+  --portfolio-surface-600: #94a3b8;
+  --portfolio-text-50: #0f172a;
+  --portfolio-text-100: #0f172a;
+  --portfolio-text-200: #1e293b;
+  --portfolio-text-300: #334155;
+  --portfolio-text-400: #475569;
+  --portfolio-text-500: #475569;
 }
 
 html {
@@ -26,62 +26,45 @@ html {
 }
 
 body {
-  @apply min-h-screen bg-slate-950 text-slate-100 font-body antialiased selection:bg-blue-500/30 selection:text-blue-100;
+  @apply min-h-screen bg-[#f8fafc] text-[#0f172a] font-body antialiased selection:bg-[#4f46e5]/15 selection:text-[#312e81];
   overflow-x: hidden;
 }
 
 .bg-grid-pattern {
   background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
 .surface-card {
-  @apply rounded-2xl border border-slate-800/80 bg-slate-900/60 backdrop-blur-sm transition-all duration-300;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
+  transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
 }
 
 .surface-card-hover {
-  @apply surface-card hover:-translate-y-0.5 hover:border-blue-500/40 hover:bg-slate-900/80 hover:shadow-xl hover:shadow-blue-950/20;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
+  transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+}
+
+.surface-card-hover:hover {
+  border-color: #c7d2fe;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(79, 70, 229, 0.1);
+  transform: translateY(-2px);
 }
 
 .section-eyebrow {
-  @apply inline-flex items-center gap-2 rounded-full border border-blue-600/25 bg-blue-50 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#111827];
+  @apply inline-flex items-center gap-2 rounded-full border border-[#c7d2fe] bg-[#eef2ff] px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-[#4f46e5];
 }
 
 .text-gradient {
-  @apply bg-gradient-to-r from-[#312e81] via-[#4f46e5] to-[#1e1b4b] bg-clip-text text-transparent;
-}
-
-/* Force crisp dark text across light pages while keeping dark footer & filled buttons readable */
-main .text-blue-200,
-main .text-blue-300,
-main .text-blue-400,
-main .text-cyan-300,
-main .text-cyan-400,
-main .text-emerald-200,
-main .text-emerald-300,
-main .text-emerald-400,
-main .text-amber-200,
-main .text-green-100,
-main .text-green-200,
-header .text-blue-300,
-header .text-blue-400 {
-  color: #111827;
-}
-
-main .text-slate-50,
-main .text-slate-100,
-main .text-slate-200,
-main .text-slate-300,
-main .text-slate-400,
-main .text-slate-500,
-header .text-slate-50,
-header .text-slate-100,
-header .text-slate-200,
-header .text-slate-300,
-header .text-slate-400 {
-  color: #111827;
+  @apply bg-gradient-to-r from-[#4f46e5] via-[#2563eb] to-[#4f46e5] bg-clip-text text-transparent;
 }
 
 .page-transition {
@@ -101,8 +84,8 @@ header .text-slate-400 {
   height: 2px;
   width: 0;
   opacity: 0;
-  background: linear-gradient(90deg, #3b82f6, #22d3ee);
-  box-shadow: 0 0 12px #3b82f680;
+  background: linear-gradient(90deg, #4f46e5, #2563eb);
+  box-shadow: 0 0 10px rgba(79, 70, 229, 0.45);
   transition: width 180ms ease, opacity 180ms ease;
 }
 
@@ -140,7 +123,7 @@ header .text-slate-400 {
   position: absolute;
   right: calc(100% + 0.75rem);
   padding: 0.55rem 0.75rem;
-  border: 1px solid rgba(148, 163, 184, 0.25);
+  border: 1px solid rgba(226, 232, 240, 0.9);
   border-radius: 0.65rem;
   background: #0f172a;
   color: #f8fafc;
@@ -157,13 +140,6 @@ header .text-slate-400 {
 .whatsapp-float:focus-visible span {
   opacity: 1;
   transform: translateX(0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .whatsapp-float,
-  .whatsapp-float span {
-    transition: none;
-  }
 }
 
 @keyframes page-enter {
@@ -202,5 +178,5 @@ header .text-slate-400 {
   html { scroll-behavior: auto; }
   .marquee-track { animation: none; }
   .page-transition, .portfolio-card-enter { animation: none; }
-  .route-progress { transition: none; }
+  .route-progress, .whatsapp-float, .whatsapp-float span { transition: none; }
 }
