@@ -1,47 +1,13 @@
-import { useEffect, useState } from 'react';
 import PageSEO from '../components/PageSEO';
 import { publicPageProps } from '../lib/publicData';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import ProjectCard from '../components/ProjectCard';
-import AddProjectModal from '../components/AddProjectModal';
 import Link from 'next/link';
-import { FaPlus } from 'react-icons/fa';
 import { getSiteContent } from '../lib/siteContent';
-
-const CUSTOM_PROJECTS_KEY = 'portfolio_custom_projects_v1';
 
 export default function ProjectsPage({ origin, siteInfo, projects, services }) {
   const content = getSiteContent(siteInfo);
-  const [customProjects, setCustomProjects] = useState([]);
-  const [modalOpen, setModalOpen] = useState(false);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      try {
-        const saved = window.localStorage.getItem(CUSTOM_PROJECTS_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed)) setCustomProjects(parsed);
-        }
-      } catch {
-        // Ignore storage errors
-      }
-    }, 0);
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  const handleAddProject = (project) => {
-    const next = [project, ...customProjects];
-    setCustomProjects(next);
-    try {
-      window.localStorage.setItem(CUSTOM_PROJECTS_KEY, JSON.stringify(next));
-    } catch {
-      // Ignore storage errors
-    }
-  };
-
-  const allProjects = [...customProjects, ...(projects || [])];
 
   return (
     <>
@@ -52,28 +18,18 @@ export default function ProjectsPage({ origin, siteInfo, projects, services }) {
       <main className="flex-1 pt-24 pb-20">
         <section className="px-4 sm:px-6 lg:px-8 py-16">
           <div className="mx-auto max-w-7xl">
-            <div className="mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <h1 className="font-display text-3xl font-bold text-slate-50 sm:text-4xl lg:text-5xl">
-                  {content.projects.title}
-                </h1>
-                <p className="mt-4 max-w-2xl text-lg text-slate-300">
-                  {content.projects.description}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setModalOpen(true)}
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-blue-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-950/30 transition hover:bg-blue-400"
-              >
-                <FaPlus aria-hidden="true" className="h-3.5 w-3.5" />
-                Add Project
-              </button>
+            <div className="mb-12">
+              <h1 className="font-display text-3xl font-bold text-slate-50 sm:text-4xl lg:text-5xl">
+                {content.projects.title}
+              </h1>
+              <p className="mt-4 max-w-2xl text-lg text-slate-300">
+                {content.projects.description}
+              </p>
             </div>
 
-            {allProjects.length > 0 ? (
+            {projects && projects.length > 0 ? (
               <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {allProjects.map((project) => (
+                {projects.map((project) => (
                   <ProjectCard key={project._id} project={project} />
                 ))}
               </div>
@@ -124,12 +80,6 @@ export default function ProjectsPage({ origin, siteInfo, projects, services }) {
           </div>
         </section>
       </main>
-
-      <AddProjectModal
-        isOpen={modalOpen}
-        onClose={() => setModalOpen(false)}
-        onAdd={handleAddProject}
-      />
 
       <Footer />
     </>
