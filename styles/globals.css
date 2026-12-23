@@ -3,10 +3,10 @@
 @tailwind utilities;
 
 :root {
-  --portfolio-accent: #10b981;
-  --portfolio-highlight: #f59e0b;
-  --portfolio-surface: #0b0f0d;
-  --portfolio-text: #f3f4f6;
+  --portfolio-accent: #2563eb;
+  --portfolio-highlight: #0d9488;
+  --portfolio-surface: #f8fafc;
+  --portfolio-text: #0f172a;
 }
 
 html {
@@ -21,8 +21,8 @@ body {
 
 .bg-grid-pattern {
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
@@ -152,9 +152,9 @@ body {
 }
 
 ::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #0f172a; }
-::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #475569; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
