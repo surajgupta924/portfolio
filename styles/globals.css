@@ -12,12 +12,12 @@
   --portfolio-surface-800: #e5e7eb;
   --portfolio-surface-700: #d1d5db;
   --portfolio-surface-600: #9ca3af;
-  --portfolio-text-50: #111827;
-  --portfolio-text-100: #1f2937;
-  --portfolio-text-200: #374151;
-  --portfolio-text-300: #4b5563;
-  --portfolio-text-400: #6b7280;
-  --portfolio-text-500: #6b7280;
+  --portfolio-text-50: #0f172a;
+  --portfolio-text-100: #0f172a;
+  --portfolio-text-200: #111827;
+  --portfolio-text-300: #1f2937;
+  --portfolio-text-400: #334155;
+  --portfolio-text-500: #374151;
 }
 
 html {
@@ -46,11 +46,42 @@ body {
 }
 
 .section-eyebrow {
-  @apply inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-blue-300;
+  @apply inline-flex items-center gap-2 rounded-full border border-blue-600/25 bg-blue-50 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#111827];
 }
 
 .text-gradient {
-  @apply bg-gradient-to-r from-blue-400 via-blue-300 to-cyan-300 bg-clip-text text-transparent;
+  @apply bg-gradient-to-r from-[#312e81] via-[#4f46e5] to-[#1e1b4b] bg-clip-text text-transparent;
+}
+
+/* Force crisp dark text across light pages while keeping dark footer & filled buttons readable */
+main .text-blue-200,
+main .text-blue-300,
+main .text-blue-400,
+main .text-cyan-300,
+main .text-cyan-400,
+main .text-emerald-200,
+main .text-emerald-300,
+main .text-emerald-400,
+main .text-amber-200,
+main .text-green-100,
+main .text-green-200,
+header .text-blue-300,
+header .text-blue-400 {
+  color: #111827;
+}
+
+main .text-slate-50,
+main .text-slate-100,
+main .text-slate-200,
+main .text-slate-300,
+main .text-slate-400,
+main .text-slate-500,
+header .text-slate-50,
+header .text-slate-100,
+header .text-slate-200,
+header .text-slate-300,
+header .text-slate-400 {
+  color: #111827;
 }
 
 .page-transition {
