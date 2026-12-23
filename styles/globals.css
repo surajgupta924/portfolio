@@ -6,18 +6,18 @@
   --portfolio-accent: #4f46e5;
   --portfolio-highlight: #2563eb;
   --portfolio-surface: #f8fafc;
-  --portfolio-text: #0f172a;
+  --portfolio-text: #000000;
   --portfolio-surface-950: #f8fafc;
   --portfolio-surface-900: #ffffff;
   --portfolio-surface-800: #334155;
   --portfolio-surface-700: #1e293b;
   --portfolio-surface-600: #0f172a;
-  --portfolio-text-50: #0f172a;
-  --portfolio-text-100: #0f172a;
-  --portfolio-text-200: #1e293b;
-  --portfolio-text-300: #334155;
-  --portfolio-text-400: #475569;
-  --portfolio-text-500: #475569;
+  --portfolio-text-50: #000000;
+  --portfolio-text-100: #000000;
+  --portfolio-text-200: #020617;
+  --portfolio-text-300: #0f172a;
+  --portfolio-text-400: #1e293b;
+  --portfolio-text-500: #1e293b;
 }
 
 html {
