@@ -4,9 +4,20 @@
 
 :root {
   --portfolio-accent: #2563eb;
-  --portfolio-highlight: #0d9488;
-  --portfolio-surface: #f8fafc;
+  --portfolio-highlight: #0284c7;
+  --portfolio-surface: #ffffff;
   --portfolio-text: #0f172a;
+  --portfolio-surface-950: #ffffff;
+  --portfolio-surface-900: #f8fafc;
+  --portfolio-surface-800: #e2e8f0;
+  --portfolio-surface-700: #cbd5e1;
+  --portfolio-surface-600: #94a3b8;
+  --portfolio-text-50: #0f172a;
+  --portfolio-text-100: #1e293b;
+  --portfolio-text-200: #334155;
+  --portfolio-text-300: #475569;
+  --portfolio-text-400: #64748b;
+  --portfolio-text-500: #64748b;
 }
 
 html {
