@@ -1,14 +1,28 @@
 import { useSite } from '../lib/siteContext';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { FaBriefcase, FaCode, FaEnvelope, FaFolderOpen, FaHome, FaUser, FaCogs } from 'react-icons/fa';
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const router = useRouter();
   const { content } = useSite();
   const navigation = content.navigation;
+
+  useEffect(() => {
+    const onScroll = () => {
+      const top = window.scrollY;
+      setScrolled(top > 16);
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(docHeight > 0 ? Math.min(100, (top / docHeight) * 100) : 0);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const links = [
     { href: '/', label: navigation.homeLabel, icon: FaHome },
@@ -23,7 +37,11 @@ export default function Navbar() {
   const isActive = (href) => router.pathname === href;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-[#e2e8f0] bg-white/95 backdrop-blur-md shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b bg-white/95 backdrop-blur-md transition-all duration-200 ${
+        scrolled ? 'border-[#cbd5e1] shadow-md shadow-slate-900/5' : 'border-[#e2e8f0]'
+      }`}
+    >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         {/* Logo */}
         <Link href="/" className="group flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-[#0f172a] transition-colors hover:text-[#4f46e5]">
@@ -113,6 +131,13 @@ export default function Navbar() {
           </div>
         </div>
       )}
+      {/* Scroll progress indicator */}
+      <div aria-hidden="true" className="h-[2px] w-full bg-transparent">
+        <div
+          className="h-full bg-gradient-to-r from-[#4f46e5] to-[#2563eb] transition-[width] duration-100"
+          style={{ width: `${scrollProgress}%` }}
+        />
+      </div>
     </header>
   );
 }

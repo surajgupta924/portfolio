@@ -5,6 +5,7 @@ import { themeStyle } from '../lib/siteContent';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import WhatsAppButton from '../components/WhatsAppButton';
+import BackToTop from '../components/BackToTop';
 
 const AdminProviders = dynamic(() => import('../components/AdminProviders'));
 
@@ -39,6 +40,7 @@ export default function App({ Component, pageProps }) {
         <div key={router.asPath} className="page-transition">
           <Component {...pageProps} />
         </div>
+        <BackToTop />
         <WhatsAppButton />
       </div>
     </SiteProvider>

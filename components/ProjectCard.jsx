@@ -1,11 +1,16 @@
 import { useSite } from '../lib/siteContext';
-import { FaExternalLinkAlt, FaGithub } from 'react-icons/fa';
+import { FaExternalLinkAlt, FaGithub, FaExpandAlt } from 'react-icons/fa';
 
-export default function ProjectCard({ project }) {
+export default function ProjectCard({ project, onOpen }) {
   const { content: { projects: content } } = useSite();
 
   return (
-    <article className="portfolio-card-enter surface-card-hover group flex h-full flex-col overflow-hidden">
+    <article
+      onClick={() => onOpen && onOpen(project)}
+      className={`portfolio-card-enter surface-card-hover group flex h-full flex-col overflow-hidden ${
+        onOpen ? 'cursor-pointer' : ''
+      }`}
+    >
       {project.imageUrl && (
         <div className="relative aspect-video overflow-hidden border-b border-[#e2e8f0] bg-[#f1f5f9]">
           <img
@@ -13,11 +18,17 @@ export default function ProjectCard({ project }) {
             alt={project.imageAlt || project.title}
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
           />
           {project.isSample && (
-            <span className="absolute right-3 top-3 rounded-full border border-[#e2e8f0] bg-white/95 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#334155] shadow-sm backdrop-blur-sm">
+            <span className="absolute right-3 top-3 rounded-full border border-[#334155]/30 bg-white/95 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#0f172a] shadow-sm backdrop-blur-sm">
               Concept
+            </span>
+          )}
+          {onOpen && (
+            <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-[#0f172a]/85 px-3 py-1 text-[11px] font-semibold text-white opacity-0 shadow-sm backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100">
+              <FaExpandAlt className="h-2.5 w-2.5" />
+              View Details
             </span>
           )}
         </div>
@@ -37,7 +48,7 @@ export default function ProjectCard({ project }) {
             {project.techStack.map((tech, i) => (
               <li
                 key={i}
-                className="rounded-md border border-[#e2e8f0] bg-[#f8fafc] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#334155]"
+                className="rounded-md border border-[#cbd5e1] bg-[#f8fafc] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#334155]"
               >
                 {tech}
               </li>
@@ -51,6 +62,7 @@ export default function ProjectCard({ project }) {
               href={project.demoUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
               className="inline-flex items-center gap-1.5 font-semibold text-[#4f46e5] transition-colors hover:text-[#4338ca]"
             >
               <FaExternalLinkAlt aria-hidden="true" className="h-3 w-3" />
@@ -62,14 +74,17 @@ export default function ProjectCard({ project }) {
               href={project.repoUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
               className="inline-flex items-center gap-1.5 font-medium text-[#475569] transition-colors hover:text-[#0f172a]"
             >
               <FaGithub aria-hidden="true" className="h-3.5 w-3.5" />
               {content.sourceLinkLabel || 'Source Code'}
             </a>
           )}
-          {!project.demoUrl && !project.repoUrl && project.isSample && (
-            <span className="text-xs font-medium text-[#64748b]">Demo &amp; source links configurable in admin</span>
+          {onOpen && !project.demoUrl && !project.repoUrl && (
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4f46e5]">
+              Click card for full details &rarr;
+            </span>
           )}
         </div>
       </div>
