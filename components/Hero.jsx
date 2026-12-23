@@ -21,16 +21,16 @@ export default function Hero({ name, tagline, content, socialLinks = {}, email =
     return () => window.clearInterval(interval);
   }, []);
 
-  const whatsappNumber = (phone || '').replace(/\D/g, '');
-  const whatsappHref = whatsappNumber
-    ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hi Suraj, I would like to discuss a project.')}`
-    : `https://wa.me/?text=${encodeURIComponent('Hi Suraj, I would like to discuss a project.')}`;
+  const effectivePhone = phone || '+91 6393524941';
+  const effectiveLinkedin = socialLinks.linkedin || 'https://www.linkedin.com/in/suraj-gupta-43512428a/';
+  const whatsappNumber = effectivePhone.replace(/\D/g, '');
+  const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hi Suraj, I would like to discuss a project.')}`;
 
   const contactItems = [
     socialLinks.github && { href: socialLinks.github, icon: FaGithub, label: 'GitHub', external: true },
-    socialLinks.linkedin && { href: socialLinks.linkedin, icon: FaLinkedin, label: 'LinkedIn', external: true },
+    { href: effectiveLinkedin, icon: FaLinkedin, label: 'LinkedIn', external: true },
     { href: whatsappHref, icon: FaWhatsapp, label: 'WhatsApp', external: true, accent: 'hover:border-emerald-400 hover:bg-emerald-50 hover:text-emerald-700' },
-    phone && { href: `tel:${phone}`, icon: FaPhone, label: 'Call', external: false },
+    { href: `tel:${effectivePhone.replace(/\s+/g, '')}`, icon: FaPhone, label: 'Call', external: false },
     email && { href: `mailto:${email}`, icon: FaEnvelope, label: 'Email', external: false },
   ].filter(Boolean);
 

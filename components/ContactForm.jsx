@@ -48,10 +48,10 @@ export default function ContactForm({ name, email, phone, location, content, soc
   const [copiedField, setCopiedField] = useState('');
   const [openFaq, setOpenFaq] = useState(0);
 
-  const whatsappNumber = (phone || '').replace(/\D/g, '');
-  const whatsappHref = whatsappNumber
-    ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hi Suraj, I would like to discuss a project.')}`
-    : `https://wa.me/?text=${encodeURIComponent('Hi Suraj, I would like to discuss a project.')}`;
+  const effectivePhone = phone || '+91 6393524941';
+  const effectiveLinkedin = socialLinks?.linkedin || 'https://www.linkedin.com/in/suraj-gupta-43512428a/';
+  const whatsappNumber = effectivePhone.replace(/\D/g, '');
+  const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hi Suraj, I would like to discuss a project.')}`;
 
   const projectTypes = [
     content.businessWebsiteOption,
@@ -119,18 +119,18 @@ export default function ContactForm({ name, email, phone, location, content, soc
               <p className="text-[11px] font-semibold uppercase tracking-wider text-[#64748b]">Name</p>
               <p className="mt-1 text-sm font-bold text-[#0f172a]">{name || 'Suraj Gupta'}</p>
             </div>
-            {phone && (
+            {effectivePhone && (
               <div className="surface-card-hover flex items-center justify-between gap-2 px-4 py-3.5 text-left">
-                <a href={`tel:${phone}`} className="min-w-0">
+                <a href={`tel:${effectivePhone.replace(/\s+/g, '')}`} className="min-w-0">
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-[#64748b]">Mobile</p>
                   <p className="mt-1 flex items-center gap-1.5 truncate text-sm font-bold text-[#0f172a]">
                     <FaPhone className="h-3.5 w-3.5 shrink-0 text-[#4f46e5]" />
-                    {phone}
+                    {effectivePhone}
                   </p>
                 </a>
                 <button
                   type="button"
-                  onClick={() => handleCopy(phone, 'phone')}
+                  onClick={() => handleCopy(effectivePhone, 'phone')}
                   aria-label="Copy phone number"
                   className="shrink-0 rounded-md border border-[#e2e8f0] p-1.5 text-[#475569] transition hover:bg-[#eef2ff] hover:text-[#4f46e5]"
                 >
@@ -402,9 +402,9 @@ export default function ContactForm({ name, email, phone, location, content, soc
                     <FaGithub className="h-4 w-4" /> GitHub
                   </a>
                 )}
-                {socialLinks.linkedin && (
+                {effectiveLinkedin && (
                   <a
-                    href={socialLinks.linkedin}
+                    href={effectiveLinkedin}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="LinkedIn"

@@ -7,9 +7,11 @@ export default function Footer() {
   const footer = content.footer;
   const navigation = content.navigation;
   const email = siteInfo?.contactEmail || '';
+  const effectivePhone = siteInfo?.phone || '+91 6393524941';
+  const effectiveLinkedin = siteInfo?.socialLinks?.linkedin || 'https://www.linkedin.com/in/suraj-gupta-43512428a/';
   const socialLinks = [
     { href: siteInfo?.socialLinks?.github, icon: FaGithub, label: 'GitHub' },
-    { href: siteInfo?.socialLinks?.linkedin, icon: FaLinkedin, label: 'LinkedIn' },
+    { href: effectiveLinkedin, icon: FaLinkedin, label: 'LinkedIn' },
     { href: siteInfo?.socialLinks?.twitter, icon: FaTwitter, label: 'Twitter' },
     ...(email ? [{ href: `mailto:${email}`, icon: FaEnvelope, label: 'Email' }] : []),
   ].filter((social) => social.href);

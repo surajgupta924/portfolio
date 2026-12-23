@@ -3,7 +3,7 @@ import { useSite } from '../lib/siteContext';
 
 export default function WhatsAppButton() {
   const { siteInfo } = useSite();
-  const phoneNumber = (siteInfo?.phone || '').replace(/\D/g, '');
+  const phoneNumber = (siteInfo?.phone || '+91 6393524941').replace(/\D/g, '');
 
   const message = encodeURIComponent('Hi Suraj, I found your portfolio and would like to discuss a project.');
   const whatsappUrl = phoneNumber
