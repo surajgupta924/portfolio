@@ -3,10 +3,10 @@
 @tailwind utilities;
 
 :root {
-  --portfolio-accent: #6366f1;
-  --portfolio-highlight: #14b8a6;
-  --portfolio-surface: #09090b;
-  --portfolio-text: #f4f4f5;
+  --portfolio-accent: #10b981;
+  --portfolio-highlight: #f59e0b;
+  --portfolio-surface: #0b0f0d;
+  --portfolio-text: #f3f4f6;
 }
 
 html {
