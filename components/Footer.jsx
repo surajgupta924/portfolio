@@ -130,7 +130,13 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} <span className="text-white font-medium">{footer.copyrightName}</span>. {footer.craftNote}
           </p>
 
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-4">
+            <Link
+              href="/login"
+              className="text-[#9ca3af] hover:text-white transition"
+            >
+              Admin Login
+            </Link>
             <button
               onClick={scrollToTop}
               className="flex items-center gap-1.5 rounded-md border border-white/15 bg-white/5 px-3 py-1.5 text-[#d1d5db] hover:border-[#818cf8] hover:text-white transition"

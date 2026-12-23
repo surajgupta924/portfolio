@@ -79,6 +79,35 @@ export default function ServicesPage({ origin, siteInfo, services }) {
           </div>
         </section>
 
+        {/* Process Section */}
+        <section className="border-t border-slate-800/60 bg-slate-900/40 px-4 py-16 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-7xl">
+            <div className="mx-auto mb-12 max-w-2xl text-center">
+              <span className="section-eyebrow mb-3">How We Work</span>
+              <h2 className="font-display text-2xl font-bold text-slate-50 sm:text-3xl">
+                A clear, milestone-driven process
+              </h2>
+              <p className="mt-3 text-slate-300">
+                Every project follows a transparent path from discovery to launch with regular progress reviews.
+              </p>
+            </div>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                { step: '01', title: 'Discovery & Scope', desc: 'Clarify business goals, target users, core features, and realistic milestones.' },
+                { step: '02', title: 'UI/UX & Architecture', desc: 'Plan clean interfaces, database structure, and API contracts before coding.' },
+                { step: '03', title: 'Development & Reviews', desc: 'Build iteratively in milestones with live staging links for feedback.' },
+                { step: '04', title: 'Testing & Launch', desc: 'Cross-device QA, performance tuning, deployment, and smooth handoff.' },
+              ].map((item) => (
+                <div key={item.step} className="surface-card-hover p-6">
+                  <span className="font-mono text-xs font-bold text-[#5b5ce6]">{item.step}</span>
+                  <h3 className="mt-3 font-display text-lg font-semibold text-slate-50">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-slate-400">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* CTA */}
         <section className="py-16 px-4 sm:px-6 lg:px-8 border-t border-slate-800/60">
           <div className="mx-auto max-w-4xl text-center">
