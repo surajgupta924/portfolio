@@ -42,9 +42,9 @@ export default function ContactForm({ name, email, phone, location, content, soc
               <p className="text-xs font-medium uppercase tracking-wider text-slate-400">Email</p>
               <p className="mt-1 break-all text-sm font-semibold"><FaEnvelope className="mr-2 inline text-blue-300" />{email}</p>
             </a>}
-            <a className="rounded-xl bg-green-500/10 px-4 py-3 text-green-100 hover:bg-green-500/15" href={whatsappHref} target="_blank" rel="noopener noreferrer">
-              <p className="text-xs font-medium uppercase tracking-wider text-green-200/70">WhatsApp</p>
-              <p className="mt-1 text-sm font-semibold"><FaWhatsapp className="mr-2 inline" />Message me</p>
+            <a className="rounded-xl border border-green-600/30 bg-green-100/80 px-4 py-3 text-[#064e3b] hover:bg-green-200/70 transition" href={whatsappHref} target="_blank" rel="noopener noreferrer">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#065f46]">WhatsApp</p>
+              <p className="mt-1 text-sm font-bold text-[#064e3b]"><FaWhatsapp className="mr-2 inline" />Message me</p>
             </a>
           </div>
         </div>
@@ -168,7 +168,7 @@ export default function ContactForm({ name, email, phone, location, content, soc
                   <FaEnvelope className="h-5 w-5" /> Email
                 </a>}
                 <a href={whatsappHref} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
-                  className="flex items-center gap-2 rounded-lg border border-green-500/30 bg-green-500/10 px-4 py-3 text-sm text-green-200 hover:border-green-400/60 hover:bg-green-500/15 transition">
+                  className="flex items-center gap-2 rounded-lg border border-green-600/30 bg-green-100/80 px-4 py-3 text-sm font-semibold text-[#064e3b] hover:border-green-600/60 hover:bg-green-200/70 transition">
                   <FaWhatsapp className="h-5 w-5" /> WhatsApp
                 </a>
               </div>

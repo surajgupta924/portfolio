@@ -6,15 +6,15 @@ export default function TechMarquee() {
   const doubled = [...techs, ...techs];
 
   return (
-    <section className="border-y border-slate-800/60 bg-slate-900/25 py-4 backdrop-blur-sm">
+    <section className="border-y border-white/10 bg-[#0b1120] py-5">
       <div className="marquee-container">
         <div className="marquee-track gap-6">
           {doubled.map((tech, i) => (
             <span
               key={i}
-              className="inline-flex items-center gap-2.5 px-4 text-sm font-medium text-slate-500 transition-colors hover:text-blue-300"
+              className="inline-flex items-center gap-2.5 px-4 text-sm font-semibold text-white transition-colors hover:text-[#a5b4fc]"
             >
-              <span className="flex h-7 w-7 items-center justify-center rounded-md border border-slate-700/60 bg-slate-800/50 text-xs text-blue-400 font-mono font-bold">
+              <span className="flex h-7 w-7 items-center justify-center rounded-md border border-[#5b5ce6]/40 bg-[#5b5ce6]/20 text-xs font-mono font-bold text-[#c7d2fe]">
                 {tech.charAt(0)}
               </span>
               {tech}

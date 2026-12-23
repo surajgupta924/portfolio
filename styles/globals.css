@@ -12,12 +12,12 @@
   --portfolio-surface-800: #e5e7eb;
   --portfolio-surface-700: #d1d5db;
   --portfolio-surface-600: #9ca3af;
-  --portfolio-text-50: #0f172a;
-  --portfolio-text-100: #0f172a;
-  --portfolio-text-200: #111827;
-  --portfolio-text-300: #1f2937;
-  --portfolio-text-400: #334155;
-  --portfolio-text-500: #374151;
+  --portfolio-text-50: #030712;
+  --portfolio-text-100: #030712;
+  --portfolio-text-200: #0f172a;
+  --portfolio-text-300: #111827;
+  --portfolio-text-400: #1f2937;
+  --portfolio-text-500: #1f2937;
 }
 
 html {
