@@ -38,23 +38,23 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b bg-white/95 backdrop-blur-md transition-all duration-200 ${
-        scrolled ? 'border-[#cbd5e1] shadow-md shadow-slate-900/5' : 'border-[#e2e8f0]'
+      className={`fixed inset-x-0 top-0 z-50 border-b bg-[#0b1120]/95 backdrop-blur-md transition-all duration-200 ${
+        scrolled ? 'border-white/15 shadow-lg shadow-black/25' : 'border-white/10'
       }`}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         {/* Logo */}
-        <Link href="/" className="group flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-[#0f172a] transition-colors hover:text-[#4f46e5]">
-          <span className="grid h-8 w-8 place-items-center rounded-lg border border-[#c7d2fe] bg-[#eef2ff] font-mono text-xs font-bold text-[#4f46e5] transition-colors group-hover:bg-[#4f46e5] group-hover:text-white">
+        <Link href="/" className="group flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-white transition-colors hover:text-[#a5b4fc]">
+          <span className="grid h-8 w-8 place-items-center rounded-lg border border-[#5b5ce6]/50 bg-[#5b5ce6]/20 font-mono text-xs font-bold text-[#c7d2fe] transition-colors group-hover:bg-[#5b5ce6] group-hover:text-white">
             {(navigation.logoText || 'SG').trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase()}
           </span>
           <span>
-            {navigation.logoText}<span className="text-[#4f46e5]">{navigation.logoSuffix}</span>
+            {navigation.logoText}<span className="text-[#818cf8]">{navigation.logoSuffix}</span>
           </span>
         </Link>
 
         {/* Desktop nav */}
-        <ul className="hidden lg:flex items-center gap-1 rounded-full border border-[#e2e8f0] bg-[#f8fafc] p-1">
+        <ul className="hidden lg:flex items-center gap-1 rounded-full border border-white/10 bg-white/5 p-1">
           {links.map((link) => (
             <li key={link.href}>
               <Link
@@ -62,8 +62,8 @@ export default function Navbar() {
                 prefetch
                 className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-all ${
                   isActive(link.href)
-                    ? 'bg-white text-[#4f46e5] shadow-sm border border-[#e2e8f0]'
-                    : 'text-[#475569] hover:text-[#0f172a]'
+                    ? 'bg-[#4f46e5] text-white shadow-sm'
+                    : 'text-[#d1d5db] hover:bg-white/10 hover:text-white'
                 }`}
               >
                 {link.label}
@@ -85,7 +85,7 @@ export default function Navbar() {
         {/* Mobile hamburger */}
         <button
           type="button"
-          className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#e2e8f0] bg-white text-[#0f172a] transition-colors hover:bg-[#f8fafc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4f46e5] lg:hidden"
+          className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#818cf8] lg:hidden"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle menu"
           aria-expanded={mobileOpen}
@@ -103,7 +103,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div id="mobile-navigation" className="lg:hidden border-t border-[#e2e8f0] bg-white px-4 pb-5 pt-3 shadow-lg">
+        <div id="mobile-navigation" className="lg:hidden border-t border-white/10 bg-[#0b1120] px-4 pb-5 pt-3 shadow-lg">
           <div className="space-y-1">
             {links.map((link) => (
               <Link
@@ -112,15 +112,15 @@ export default function Navbar() {
                 prefetch
                 onClick={() => setMobileOpen(false)}
                 className={`flex items-center rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
-                  isActive(link.href) ? 'bg-[#eef2ff] text-[#4f46e5]' : 'text-[#334155] hover:bg-[#f8fafc] hover:text-[#0f172a]'
+                  isActive(link.href) ? 'bg-[#4f46e5] text-white' : 'text-[#d1d5db] hover:bg-white/10 hover:text-white'
                 }`}
               >
-                <link.icon aria-hidden="true" className="mr-3 h-4 w-4 shrink-0 text-[#4f46e5]" />
+                <link.icon aria-hidden="true" className="mr-3 h-4 w-4 shrink-0 text-[#818cf8]" />
                 {link.label}
               </Link>
             ))}
           </div>
-          <div className="mt-4 border-t border-[#e2e8f0] pt-4">
+          <div className="mt-4 border-t border-white/10 pt-4">
             <Link
               href="/contact"
               onClick={() => setMobileOpen(false)}
