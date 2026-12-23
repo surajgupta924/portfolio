@@ -25,6 +25,10 @@ export default function Home({ origin, siteInfo, projects, services, hasMoreProj
           name={siteInfo?.name}
           tagline={siteInfo?.tagline}
           avatarUrl={siteInfo?.avatarUrl}
+          socialLinks={siteInfo?.socialLinks || {}}
+          email={siteInfo?.contactEmail || ''}
+          phone={siteInfo?.phone || ''}
+          skills={siteInfo?.skills || []}
           content={{ ...content.home, specialties: content.footer.services }}
         />
 

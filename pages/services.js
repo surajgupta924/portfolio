@@ -47,7 +47,7 @@ export default function ServicesPage({ origin, siteInfo, services }) {
                     <article
                       key={service._id}
                       style={{ '--card-delay': `${Math.min(index, 5) * 55}ms` }}
-                      className="portfolio-card-enter group relative rounded-2xl border border-slate-700/60 bg-slate-900/55 p-8 transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/50 hover:shadow-xl hover:shadow-blue-950/20"
+                      className="portfolio-card-enter surface-card-hover group relative p-7 sm:p-8"
                     >
                       <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl border border-slate-700/80 bg-slate-800/60 text-blue-400 group-hover:border-blue-500/50 group-hover:text-blue-300 transition-colors">
                         <IconComponent className="h-7 w-7" />

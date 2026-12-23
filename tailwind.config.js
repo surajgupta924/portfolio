@@ -27,9 +27,9 @@ module.exports = {
     extend: {
       colors: { blue: accent, cyan: highlight, slate: { ...surface, ...textShades } },
       fontFamily: {
-        display: ['system-ui', 'sans-serif'],
-        body: ['system-ui', 'sans-serif'],
-        mono: ['ui-monospace', 'monospace'],
+        display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        body: ['Inter', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       animation: { marquee: 'marquee 30s linear infinite' },
     },

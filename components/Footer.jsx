@@ -108,7 +108,9 @@ export default function Footer() {
             {siteInfo?.phone && (
               <div className="flex items-center gap-3 text-sm text-slate-400">
                 <FaPhone className="h-4 w-4 text-blue-400 flex-shrink-0" />
-                <span>{siteInfo.phone}</span>
+                <a href={`tel:${siteInfo.phone}`} className="hover:text-blue-400 transition-colors">
+                  {siteInfo.phone}
+                </a>
               </div>
             )}
             <div className="pt-3">

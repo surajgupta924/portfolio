@@ -11,14 +11,35 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
-  @apply min-h-screen bg-slate-950 text-slate-100 font-body antialiased;
+  @apply min-h-screen bg-slate-950 text-slate-100 font-body antialiased selection:bg-blue-500/30 selection:text-blue-100;
+  overflow-x: hidden;
+}
+
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.surface-card {
+  @apply rounded-2xl border border-slate-800/80 bg-slate-900/60 backdrop-blur-sm transition-all duration-300;
+}
+
+.surface-card-hover {
+  @apply surface-card hover:-translate-y-0.5 hover:border-blue-500/40 hover:bg-slate-900/80 hover:shadow-xl hover:shadow-blue-950/20;
+}
+
+.section-eyebrow {
+  @apply inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-blue-300;
 }
 
 .text-gradient {
-  @apply bg-gradient-to-r from-blue-400 via-blue-500 to-cyan-400 bg-clip-text text-transparent;
+  @apply bg-gradient-to-r from-blue-400 via-blue-300 to-cyan-300 bg-clip-text text-transparent;
 }
 
 .page-transition {

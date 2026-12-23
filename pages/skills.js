@@ -40,7 +40,7 @@ export default function SkillsPage({ origin, siteInfo }) {
                 return (
                   <div
                     key={idx}
-                    className="rounded-2xl border border-slate-700/60 bg-slate-900/55 p-8 transition-all hover:border-blue-500/50"
+                    className="surface-card-hover p-7 sm:p-8"
                   >
                     <div className="flex items-center gap-4 mb-6">
                       <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-700 bg-slate-800 text-blue-400">

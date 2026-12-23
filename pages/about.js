@@ -45,22 +45,22 @@ export default function AboutPage({ origin, siteInfo }) {
 
         {/* Bio sections */}
         <section className="px-4 sm:px-6 lg:px-8 py-12">
-          <div className="mx-auto max-w-7xl grid gap-8 md:grid-cols-3">
-            <article className="rounded-2xl border border-slate-700/60 bg-slate-900/55 p-6">
-              <h2 className="text-xl font-semibold text-slate-50 mb-4">{about.whoTitle}</h2>
-              <p className="text-sm leading-relaxed text-slate-400">
+          <div className="mx-auto max-w-7xl grid gap-6 md:grid-cols-3">
+            <article className="surface-card-hover p-6 sm:p-7">
+              <h2 className="font-display text-xl font-semibold text-slate-50 mb-3">{about.whoTitle}</h2>
+              <p className="text-sm leading-6 text-slate-400">
               {about.whoDescription}
               </p>
             </article>
-            <article className="rounded-2xl border border-slate-700/60 bg-slate-900/55 p-6">
-              <h2 className="text-xl font-semibold text-slate-50 mb-4">{about.whatTitle}</h2>
-              <p className="text-sm leading-relaxed text-slate-400">
+            <article className="surface-card-hover p-6 sm:p-7">
+              <h2 className="font-display text-xl font-semibold text-slate-50 mb-3">{about.whatTitle}</h2>
+              <p className="text-sm leading-6 text-slate-400">
               {about.whatDescription}
               </p>
             </article>
-            <article className="rounded-2xl border border-slate-700/60 bg-slate-900/55 p-6">
-              <h2 className="text-xl font-semibold text-slate-50 mb-4">{about.howTitle}</h2>
-              <p className="text-sm leading-relaxed text-slate-400">
+            <article className="surface-card-hover p-6 sm:p-7">
+              <h2 className="font-display text-xl font-semibold text-slate-50 mb-3">{about.howTitle}</h2>
+              <p className="text-sm leading-6 text-slate-400">
               {about.howDescription}
               </p>
             </article>

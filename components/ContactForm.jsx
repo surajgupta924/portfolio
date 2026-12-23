@@ -125,7 +125,7 @@ export default function ContactForm({ name, email, phone, location, content, soc
                   <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-700/60 bg-slate-800/50 text-blue-400"><FaPhone /></div>
                   <div>
                     <p className="text-sm text-slate-400">{content.phoneInfoLabel}</p>
-                    <p className="text-sm font-medium text-slate-200">{phone || ''}</p>
+                    <a href={`tel:${phone}`} className="text-sm font-medium text-slate-200 hover:text-blue-300 transition">{phone}</a>
                   </div>
                 </div>}
                 {location && <div className="flex items-center gap-4">
