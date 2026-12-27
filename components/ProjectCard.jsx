@@ -63,9 +63,9 @@ export default function ProjectCard({ project, onOpen }) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1.5 font-semibold text-[#4f46e5] transition-colors hover:text-[#4338ca]"
+              className="group/btn inline-flex items-center gap-2 rounded-lg bg-[#4f46e5] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#4338ca] hover:shadow-md active:translate-y-0"
             >
-              <FaExternalLinkAlt aria-hidden="true" className="h-3 w-3" />
+              <FaExternalLinkAlt aria-hidden="true" className="h-3 w-3 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
               {content.demoLinkLabel || 'Live Demo'}
             </a>
           ) : (
@@ -74,9 +74,9 @@ export default function ProjectCard({ project, onOpen }) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 transition-colors hover:text-emerald-900"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-700 bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-950 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-100 hover:shadow-md"
             >
-              Demo available on request &rarr;
+              Demo on Request &rarr;
             </a>
           )}
           {project.repoUrl && (

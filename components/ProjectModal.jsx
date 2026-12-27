@@ -93,9 +93,9 @@ export default function ProjectModal({ project, onClose }) {
                 href={project.demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#4f46e5] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#4338ca]"
+                className="group/btn inline-flex items-center gap-2 rounded-xl bg-[#4f46e5] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#4338ca] hover:shadow-md"
               >
-                <FaExternalLinkAlt className="h-3.5 w-3.5" />
+                <FaExternalLinkAlt className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
                 Live Demo
               </a>
             ) : (
@@ -103,7 +103,7 @@ export default function ProjectModal({ project, onClose }) {
                 href={`https://wa.me/916393524941?text=${encodeURIComponent(`Hi Suraj, I would like to request a demo for "${project.title}".`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-emerald-700 bg-emerald-50 px-5 py-2.5 text-sm font-semibold text-emerald-950 transition hover:bg-emerald-100"
+                className="inline-flex items-center gap-2 rounded-xl border border-emerald-700 bg-emerald-50 px-5 py-2.5 text-sm font-semibold text-emerald-950 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-100 hover:shadow-md"
               >
                 Demo available on request &rarr;
               </a>
