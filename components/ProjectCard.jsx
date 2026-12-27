@@ -57,7 +57,7 @@ export default function ProjectCard({ project, onOpen }) {
         )}
 
         <div className="mt-2 flex flex-wrap items-center gap-4 border-t border-[#e2e8f0] pt-4 text-sm">
-          {project.demoUrl && (
+          {project.demoUrl ? (
             <a
               href={project.demoUrl}
               target="_blank"
@@ -67,6 +67,16 @@ export default function ProjectCard({ project, onOpen }) {
             >
               <FaExternalLinkAlt aria-hidden="true" className="h-3 w-3" />
               {content.demoLinkLabel || 'Live Demo'}
+            </a>
+          ) : (
+            <a
+              href={`https://wa.me/916393524941?text=${encodeURIComponent(`Hi Suraj, I would like to request a demo for "${project.title}".`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 transition-colors hover:text-emerald-900"
+            >
+              Demo available on request &rarr;
             </a>
           )}
           {project.repoUrl && (
@@ -80,11 +90,6 @@ export default function ProjectCard({ project, onOpen }) {
               <FaGithub aria-hidden="true" className="h-3.5 w-3.5" />
               {content.sourceLinkLabel || 'Source Code'}
             </a>
-          )}
-          {onOpen && !project.demoUrl && !project.repoUrl && (
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4f46e5]">
-              Click card for full details &rarr;
-            </span>
           )}
         </div>
       </div>

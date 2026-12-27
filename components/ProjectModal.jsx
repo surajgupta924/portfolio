@@ -88,7 +88,7 @@ export default function ProjectModal({ project, onClose }) {
           )}
 
           <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-[#e2e8f0] pt-5">
-            {project.demoUrl && (
+            {project.demoUrl ? (
               <a
                 href={project.demoUrl}
                 target="_blank"
@@ -97,6 +97,15 @@ export default function ProjectModal({ project, onClose }) {
               >
                 <FaExternalLinkAlt className="h-3.5 w-3.5" />
                 Live Demo
+              </a>
+            ) : (
+              <a
+                href={`https://wa.me/916393524941?text=${encodeURIComponent(`Hi Suraj, I would like to request a demo for "${project.title}".`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl border border-emerald-700 bg-emerald-50 px-5 py-2.5 text-sm font-semibold text-emerald-950 transition hover:bg-emerald-100"
+              >
+                Demo available on request &rarr;
               </a>
             )}
             {project.repoUrl && (
