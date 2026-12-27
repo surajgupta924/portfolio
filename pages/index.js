@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import PageSEO from '../components/PageSEO';
 import { publicPageProps } from '../lib/publicData';
 import Navbar from '../components/Navbar';
@@ -5,13 +6,16 @@ import Footer from '../components/Footer';
 import Hero from '../components/Hero';
 import TechMarquee from '../components/TechMarquee';
 import ProjectCard from '../components/ProjectCard';
+import ProjectModal from '../components/ProjectModal';
+import ScrollReveal from '../components/ScrollReveal';
 import Link from 'next/link';
+import { FaArrowRight } from 'react-icons/fa';
 import { getSiteContent } from '../lib/siteContent';
 
 export default function Home({ origin, siteInfo, projects, services, hasMoreProjects }) {
-
   const featured = projects?.slice(0, 6) || [];
   const content = getSiteContent(siteInfo);
+  const [activeProject, setActiveProject] = useState(null);
 
   return (
     <>
@@ -35,57 +39,86 @@ export default function Home({ origin, siteInfo, projects, services, hasMoreProj
         {/* Tech marquee */}
         <TechMarquee />
 
-        {/* Featured projects when published, or editable service offers while the case-study list is empty. */}
-        <section id="projects-section" className="border-b border-slate-800/60 py-20 px-4 sm:px-6 lg:px-8">
+        {/* Featured projects */}
+        <section id="projects-section" className="border-b border-[#e2e8f0] py-20 px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
-            <div className="mb-10">
-              <h2 className="text-2xl font-bold text-slate-50 sm:text-3xl">
-                {featured.length ? content.home.projectsTitle : content.home.servicesTitle}
-              </h2>
-              <p className="mt-4 max-w-2xl text-lg text-slate-300">
-                {featured.length ? content.home.projectsDescription : content.home.servicesDescription}
-              </p>
-            </div>
+            <ScrollReveal>
+              <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <span className="section-eyebrow mb-3">
+                    {featured.length ? 'Featured Work' : 'Core Capabilities'}
+                  </span>
+                  <h2 className="font-display text-2xl font-bold text-[#000000] sm:text-3xl lg:text-4xl">
+                    {featured.length ? content.home.projectsTitle : content.home.servicesTitle}
+                  </h2>
+                  <p className="mt-3 max-w-2xl text-base leading-7 text-[#1e293b] sm:text-lg">
+                    {featured.length ? content.home.projectsDescription : content.home.servicesDescription}
+                  </p>
+                </div>
+                {hasMoreProjects && (
+                  <Link
+                    href="/projects"
+                    className="group inline-flex shrink-0 items-center gap-2 rounded-xl border border-[#334155] bg-white px-5 py-2.5 text-sm font-semibold text-[#0f172a] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#0f172a] hover:text-white"
+                  >
+                    {content.home.viewAllProjectsLabel}
+                    <FaArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </Link>
+                )}
+              </div>
+            </ScrollReveal>
 
             {featured.length > 0 ? (
               <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {featured.map((p) => (
-                  <ProjectCard key={p._id} project={p} />
+                {featured.map((p, idx) => (
+                  <ScrollReveal key={p._id} delay={Math.min(idx, 5) * 60}>
+                    <ProjectCard project={p} onOpen={setActiveProject} />
+                  </ScrollReveal>
                 ))}
               </div>
             ) : services?.length ? (
               <>
                 <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                   {services.slice(0, 3).map((service, index) => (
-                    <article key={service._id || service.title} style={{ '--card-delay': `${index * 65}ms` }} className="portfolio-card-enter rounded-2xl border border-slate-700/60 bg-slate-900/55 p-6 transition hover:border-blue-500/50 hover:-translate-y-0.5">
-                      <span className="text-xs font-semibold tracking-[0.16em] text-blue-300">0{index + 1} / SERVICE</span>
-                      <h3 className="mt-4 text-xl font-semibold text-slate-50">{service.title}</h3>
-                      <p className="mt-3 text-sm leading-6 text-slate-300">{service.description}</p>
-                      {service.features?.length > 0 && <ul className="mt-5 flex flex-wrap gap-2">
-                        {service.features.slice(0, 3).map((feature) => <li key={feature} className="rounded-full border border-slate-700 px-2.5 py-1 text-xs text-slate-400">{feature}</li>)}
-                      </ul>}
-                      <Link href="/contact" className="mt-6 inline-flex text-sm font-semibold text-blue-300 hover:text-blue-200">Discuss this service <span aria-hidden="true" className="ml-2">↗</span></Link>
-                    </article>
+                    <ScrollReveal key={service._id || service.title} delay={index * 70}>
+                      <article className="surface-card-hover flex h-full flex-col p-6">
+                        <span className="font-mono text-xs font-bold tracking-[0.16em] text-[#4f46e5]">
+                          0{index + 1} / SERVICE
+                        </span>
+                        <h3 className="mt-4 font-display text-xl font-bold text-[#000000]">{service.title}</h3>
+                        <p className="mt-3 flex-1 text-sm leading-6 text-[#1e293b]">{service.description}</p>
+                        {service.features?.length > 0 && (
+                          <ul className="mt-5 flex flex-wrap gap-2">
+                            {service.features.slice(0, 3).map((feature) => (
+                              <li
+                                key={feature}
+                                className="rounded-full border border-[#cbd5e1] bg-[#f8fafc] px-2.5 py-1 text-xs font-medium text-[#0f172a]"
+                              >
+                                {feature}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                        <Link href="/contact" className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#4f46e5] hover:text-[#4338ca]">
+                          Discuss this service <span aria-hidden="true">↗</span>
+                        </Link>
+                      </article>
+                    </ScrollReveal>
                   ))}
                 </div>
-                {services.length > 3 && <div className="mt-8 text-center">
-                  <Link href="/services" className="inline-flex items-center rounded-lg border border-slate-700 px-6 py-3 text-sm font-medium text-slate-300 transition hover:border-slate-600 hover:bg-slate-800/50 hover:text-slate-50">
-                    {content.home.viewAllServicesLabel} &rarr;
-                  </Link>
-                </div>}
+                {services.length > 3 && (
+                  <div className="mt-8 text-center">
+                    <Link
+                      href="/services"
+                      className="inline-flex items-center rounded-xl border border-[#334155] bg-white px-6 py-3 text-sm font-semibold text-[#0f172a] transition hover:bg-[#0f172a] hover:text-white"
+                    >
+                      {content.home.viewAllServicesLabel} &rarr;
+                    </Link>
+                  </div>
+                )}
               </>
             ) : (
-              <div className="rounded-2xl border border-dashed border-slate-700 p-12 text-center">
-                <p className="text-slate-400">{content.home.projectsEmpty}</p>
-              </div>
-            )}
-
-            {hasMoreProjects && (
-              <div className="mt-8 text-center">
-                <Link href="/projects"
-                  className="inline-flex items-center rounded-lg border border-slate-700 px-6 py-3 text-sm font-medium text-slate-300 transition hover:border-slate-600 hover:bg-slate-800/50 hover:text-slate-50">
-                  {content.home.viewAllProjectsLabel} &rarr;
-                </Link>
+              <div className="surface-card p-12 text-center">
+                <p className="text-[#1e293b]">{content.home.projectsEmpty}</p>
               </div>
             )}
           </div>
@@ -93,26 +126,36 @@ export default function Home({ origin, siteInfo, projects, services, hasMoreProj
 
         {/* CTA */}
         <section className="py-20 px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-4xl text-center">
-            <h2 className="text-2xl font-bold text-slate-50 sm:text-3xl">
-              {content.home.ctaTitle}
-            </h2>
-            <p className="mt-4 text-lg text-slate-300">
-              {content.home.ctaDescription}
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
-              <Link href="/contact"
-                className="inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-blue-600 to-blue-500 px-6 py-3 text-sm font-medium text-white shadow-lg shadow-blue-950/30 transition hover:from-blue-500 hover:to-blue-400">
-                {content.home.ctaPrimary}
-              </Link>
-              <Link href="/services"
-                className="inline-flex items-center justify-center rounded-lg border border-slate-700 px-6 py-3 text-sm font-medium text-slate-300 transition hover:border-slate-600 hover:bg-slate-800/50 hover:text-slate-50">
-                {content.home.ctaSecondary}
-              </Link>
+          <ScrollReveal>
+            <div className="surface-card mx-auto max-w-4xl p-8 text-center sm:p-12">
+              <span className="section-eyebrow mb-4">Let&apos;s Collaborate</span>
+              <h2 className="font-display text-2xl font-bold text-[#000000] sm:text-3xl lg:text-4xl">
+                {content.home.ctaTitle}
+              </h2>
+              <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-[#1e293b] sm:text-lg">
+                {content.home.ctaDescription}
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
+                <Link
+                  href="/contact"
+                  className="group inline-flex items-center justify-center gap-2 rounded-xl bg-[#4f46e5] px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#4338ca] hover:shadow-md"
+                >
+                  {content.home.ctaPrimary}
+                  <FaArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+                <Link
+                  href="/services"
+                  className="inline-flex items-center justify-center rounded-xl border border-[#334155] bg-white px-7 py-3.5 text-sm font-semibold text-[#0f172a] transition hover:-translate-y-0.5 hover:bg-[#0f172a] hover:text-white"
+                >
+                  {content.home.ctaSecondary}
+                </Link>
+              </div>
             </div>
-          </div>
+          </ScrollReveal>
         </section>
       </main>
+
+      <ProjectModal project={activeProject} onClose={() => setActiveProject(null)} />
 
       <Footer />
     </>
