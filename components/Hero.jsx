@@ -27,7 +27,6 @@ export default function Hero({ name, tagline, content, socialLinks = {}, email =
   const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hi Suraj, I would like to discuss a project.')}`;
 
   const contactItems = [
-    socialLinks.github && { href: socialLinks.github, icon: FaGithub, label: 'GitHub', external: true },
     { href: effectiveLinkedin, icon: FaLinkedin, label: 'LinkedIn', external: true },
     { href: whatsappHref, icon: FaWhatsapp, label: 'WhatsApp', external: true, accent: 'hover:border-emerald-400 hover:bg-emerald-50 hover:text-emerald-700' },
     { href: `tel:${effectivePhone.replace(/\s+/g, '')}`, icon: FaPhone, label: 'Call', external: false },

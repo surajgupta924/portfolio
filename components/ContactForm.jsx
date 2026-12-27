@@ -295,17 +295,6 @@ export default function ContactForm({ name, email, phone, location, content, soc
             <div className="surface-card p-6 sm:p-8">
               <h2 className="mb-4 font-display text-xl font-bold text-[#000000]">{content.socialTitle}</h2>
               <div className="flex flex-wrap gap-3">
-                {socialLinks.github && (
-                  <a
-                    href={socialLinks.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="GitHub"
-                    className="flex items-center gap-2 rounded-lg border border-[#334155] bg-[#f8fafc] px-4 py-2.5 text-sm font-bold text-[#000000] transition hover:border-[#4f46e5] hover:bg-[#eef2ff] hover:text-[#4f46e5]"
-                  >
-                    <FaGithub className="h-4 w-4" /> GitHub
-                  </a>
-                )}
                 <a
                   href={effectiveLinkedin}
                   target="_blank"
